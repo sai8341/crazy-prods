@@ -81,23 +81,23 @@ export const BookingProvider: React.FC<{ children: ReactNode }> = ({ children })
     setShowInquiryToast(`Sending Request to WhatsApp...`);
 
     let waMessage = '';
-    const phone = '919701234567';
+    const phone = '918978792053';
 
     switch (newBooking.type) {
       case 'room':
-        waMessage = `Hi CRAZY (Bhadrachalam), I'd like to book a stay.\n🏨 Room: ${newBooking.title}\n📅 Dates: ${checkInDate} to ${checkOutDate}\n👥 Guests: ${guestsCount}\n\nPlease confirm availability and booking procedure.`;
+        waMessage = `Hi CRAZY, I'm interested in booking a stay for ${newBooking.title}.`;
         break;
       case 'dance':
-        waMessage = `Hi CRAZY (Bhadrachalam), I'm interested in enrolling for Dance classes.\n💃 Program: ${newBooking.title}\n✨ Details: ${newBooking.details}\n\nPlease share the batch timings and fee structure.`;
+        waMessage = `Hi CRAZY, I'm interested in the ${newBooking.title} dance program.`;
         break;
       case 'fitness':
-        waMessage = `Hi CRAZY (Bhadrachalam), I'd like to register for Fitness & Zumba membership.\n💪 Workout: ${newBooking.title}\n🏋️ Plan Details: ${newBooking.details}\n\nPlease confirm my batch slot.`;
+        waMessage = `Hi CRAZY, I'm interested in the ${newBooking.title} fitness program.`;
         break;
       case 'event':
-        waMessage = `Hi CRAZY (Bhadrachalam), I want to inquire about event decorator & management services.\n🎉 Event Service: ${newBooking.title}\n📝 Inquiry: ${newBooking.details}\n\nPlease call me back to discuss details.`;
+        waMessage = `Hi CRAZY, I'm interested in your event services for ${newBooking.title}.`;
         break;
       default:
-        waMessage = `Hi CRAZY (Bhadrachalam), I'm interested in your services: ${newBooking.title}.`;
+        waMessage = `Hi CRAZY, I'm interested in your services: ${newBooking.title}.`;
     }
 
     setTimeout(() => {
