@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Home, ArrowLeft, Sparkles, Check, Trees, Dumbbell, Music, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useBooking } from '../contexts/BookingContext';
-import { DANCE_CLASSES, FITNESS_PROGRAMS, ROOMS } from '../data/mockData';
+import { DANCE_CLASSES, FITNESS_PROGRAMS, ROOMS, EVENT_SERVICES } from '../data/mockData';
 import type { Room } from '../data/mockData';
 
 type MobileTab = 'home' | 'resort' | 'classes' | 'events' | 'inquiries';
@@ -24,7 +24,7 @@ export const MobileSimulator: React.FC = () => {
   } = useBooking();
 
   const [activeTab, setActiveTab] = useState<MobileTab>('home');
-  const [mobileSubScreen, setMobileSubScreen] = useState<'main' | 'room-details'>('main');
+  const [mobileSubScreen, setMobileSubScreen] = useState<'main' | 'room-details' | 'event-form'>('main');
   
   // Local state for classes view toggles (Dance vs Gym)
   const [classSubTab, setClassSubTab] = useState<'dance' | 'fitness'>('dance');
@@ -393,11 +393,44 @@ export const MobileSimulator: React.FC = () => {
               )}
 
               {/* 4. EVENTS TAB */}
-              {activeTab === 'events' && (
+              {activeTab === 'events' && mobileSubScreen === 'main' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   <div style={{ textAlign: 'center' }}>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>We Plan, You Celebrate</p>
                     <h3 style={{ fontSize: '1.2rem', textTransform: 'uppercase' }}>Event Services</h3>
+                  </div>
+
+                  <div className="mobile-item-list">
+                    {EVENT_SERVICES.map((srv) => (
+                      <motion.div
+                        key={srv.id}
+                        className="glass-card"
+                        style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--color-events)', textTransform: 'uppercase' }}>{srv.tagline}</span>
+                        <h4 style={{ fontSize: '0.95rem', fontWeight: 800 }}>{srv.name}</h4>
+                        <p style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{srv.description}</p>
+                        <button
+                          className="mobile-bottom-btn"
+                          style={{ marginTop: '0.5rem', padding: '0.5rem', fontSize: '0.75rem', background: 'var(--gradient-events)', border: 'none' }}
+                          onClick={() => {
+                            setContactForm({ ...contactForm, serviceDetails: srv.name });
+                            setMobileSubScreen('event-form');
+                          }}
+                        >
+                          Inquire Now
+                        </button>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'events' && mobileSubScreen === 'event-form' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <div style={{ textAlign: 'center' }}>
+                    <h3 style={{ fontSize: '1.2rem', textTransform: 'uppercase' }}>Request Details</h3>
                   </div>
 
                   {gymSubmitted ? (
@@ -422,22 +455,20 @@ export const MobileSimulator: React.FC = () => {
                         setTimeout(() => {
                           setGymSubmitted(false);
                           setContactForm({ name: '', phone: '', serviceDetails: 'Wedding Planning' });
+                          setMobileSubScreen('main');
                         }, 2000);
                       }}
                       className="mobile-form"
                     >
                       <div className="mobile-input-group">
-                        <span className="mobile-input-label">Select Decoration</span>
-                        <select
+                        <span className="mobile-input-label">Selected Service</span>
+                        <input
+                          type="text"
                           className="mobile-input"
                           value={contactForm.serviceDetails}
-                          onChange={(e) => setContactForm({ ...contactForm, serviceDetails: e.target.value })}
-                        >
-                          <option value="Wedding Decor">Grand Wedding Decoration</option>
-                          <option value="Engagement Theme">Engagement Decors</option>
-                          <option value="Birthday Party Theme">Birthday Stage Setup</option>
-                          <option value="Corporate Event lights">Corporate & Sound Layouts</option>
-                        </select>
+                          disabled
+                          style={{ opacity: 0.7 }}
+                        />
                       </div>
 
                       <div className="mobile-input-group">
@@ -465,7 +496,7 @@ export const MobileSimulator: React.FC = () => {
                       </div>
 
                       <button type="submit" className="mobile-bottom-btn" style={{ background: 'var(--gradient-events)', border: 'none', width: '100%' }}>
-                        Request Wedding Coordinator
+                        Send WhatsApp Request
                       </button>
                     </form>
                   )}
