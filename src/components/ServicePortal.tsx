@@ -43,17 +43,24 @@ export const ServicePortal: React.FC = () => {
 
           .mobile-only-layout {
             display: block !important;
-            width: 100%;
-            height: 100vh;
+            width: 100% !important;
+            height: 100dvh !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            overflow: hidden !important;
+            z-index: 9999 !important;
           }
 
           /* Stretch MobileSimulator to full-screen */
           .iphone-frame {
             width: 100% !important;
-            height: 100vh !important;
+            height: 100% !important;
             border-radius: 0 !important;
             border: none !important;
             box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
           }
         }
       `}</style>
