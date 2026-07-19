@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Global Fonts */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Global Core Dark Colors */
+  --bg-dark: #08080c;
+  --bg-card: rgba(18, 18, 26, 0.65);
+  --bg-card-hover: rgba(26, 26, 36, 0.85);
+  --border-glow: rgba(255, 255, 255, 0.06);
+  --border-hover: rgba(255, 255, 255, 0.12);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Active Theme Colors (Defaults to Portal Mode) */
+  --theme-color: #f43f5e;
+  --theme-color-rgb: 244, 63, 94;
+  --theme-gradient: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  --theme-shadow: 0 8px 30px rgba(244, 63, 94, 0.2);
+
+  /* Specific Domain Colors */
+  --color-dance: #ec4899;
+  --color-dance-rgb: 236, 72, 153;
+  --gradient-dance: linear-gradient(135deg, #ec4899 0%, #9d174d 100%);
+  --shadow-dance: 0 0 25px rgba(236, 72, 153, 0.25);
+
+  --color-fitness: #f97316;
+  --color-fitness-rgb: 249, 115, 22;
+  --gradient-fitness: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+  --shadow-fitness: 0 0 25px rgba(249, 115, 22, 0.25);
+
+  --color-events: #8b5cf6;
+  --color-events-rgb: 139, 92, 246;
+  --gradient-events: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%);
+  --shadow-events: 0 0 25px rgba(139, 92, 246, 0.25);
+
+  --color-resort: #10b981;
+  --color-resort-rgb: 16, 185, 129;
+  --gradient-resort: linear-gradient(135deg, #10b981 0%, #065f46 100%);
+  --shadow-resort: 0 0 25px rgba(16, 185, 129, 0.25);
+
+  /* Glassmorphism Presets */
+  --glass-bg: rgba(13, 13, 20, 0.7);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(16px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Card Shadows */
+  --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+  --glow-green: 0 0 20px rgba(16, 185, 129, 0.15);
+  --glow-pink: 0 0 20px rgba(236, 72, 153, 0.15);
+  --glow-orange: 0 0 20px rgba(249, 115, 22, 0.15);
+  --glow-purple: 0 0 20px rgba(139, 92, 246, 0.15);
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* Theme classes to dynamically apply variables programmatically */
+.theme-dance {
+  --theme-color: var(--color-dance);
+  --theme-color-rgb: var(--color-dance-rgb);
+  --theme-gradient: var(--gradient-dance);
+  --theme-shadow: var(--shadow-dance);
+}
+
+.theme-fitness {
+  --theme-color: var(--color-fitness);
+  --theme-color-rgb: var(--color-fitness-rgb);
+  --theme-gradient: var(--gradient-fitness);
+  --theme-shadow: var(--shadow-fitness);
+}
+
+.theme-events {
+  --theme-color: var(--color-events);
+  --theme-color-rgb: var(--color-events-rgb);
+  --theme-gradient: var(--gradient-events);
+  --theme-shadow: var(--shadow-events);
+}
+
+.theme-resort {
+  --theme-color: var(--color-resort);
+  --theme-color-rgb: var(--color-resort-rgb);
+  --theme-gradient: var(--gradient-resort);
+  --theme-shadow: var(--shadow-resort);
+}
