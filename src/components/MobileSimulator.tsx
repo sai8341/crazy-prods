@@ -87,9 +87,7 @@ export const MobileSimulator: React.FC = () => {
             <button className="app-back-btn" onClick={() => { setActiveTab('home'); setActiveVertical('home'); }}>
               <ArrowLeft size={16} /> Home
             </button>
-          ) : (
-            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600 }}>BHADRACHALAM</span>
-          )}
+          ) : null}
 
           <span className="app-title-text" style={{
             background: activeTab === 'home' ? 'linear-gradient(90deg, var(--color-dance), var(--color-fitness), var(--color-events), var(--color-resort))' : 'none',
@@ -99,8 +97,6 @@ export const MobileSimulator: React.FC = () => {
           }}>
             {getActiveTabTitle()}
           </span>
-
-          <span style={{ width: 32 }}></span> {/* spacing balancer */}
         </header>
 
         {/* Dynamic Toast Alert inside Simulator */}
